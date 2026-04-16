@@ -10,4 +10,8 @@ class Personaje:
             objetivo.hp = 0
             objetivo.esta_vivo = False
 
+    def curar(self, objetivo, cantidad):
+        objetivo.hp += cantidad
+
+
 
