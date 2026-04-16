@@ -28,3 +28,16 @@ def test_personaje_muere_si_hp_llega_a_cero():
     assert heroe.hp == 0
     assert heroe.esta_vivo == False
 
+def test_curar_personaje():
+    heroe = Personaje()
+    enemigo = Personaje()
+    # Bajar la vida del heroe a 800
+    enemigo.atacar(heroe, dano=200)
+    
+    # Curarlo
+    curador = Personaje()
+    curador.curar(heroe, cantidad=100)
+    
+    assert heroe.hp == 900
+
+
