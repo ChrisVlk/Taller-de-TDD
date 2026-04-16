@@ -50,5 +50,17 @@ def test_no_curar_mas_del_maximo():
     
     assert heroe.hp == 1000
 
+def test_los_muertos_no_se_curan():
+    heroe = Personaje()
+    enemigo = Personaje()
+    enemigo.atacar(heroe, dano=1500) # muere, hp = 0
+    
+    curador = Personaje()
+    curador.curar(heroe, cantidad=500)
+    
+    assert heroe.hp == 0
+    assert heroe.esta_vivo == False
+
+
 
 
