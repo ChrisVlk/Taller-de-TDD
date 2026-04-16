@@ -40,4 +40,15 @@ def test_curar_personaje():
     
     assert heroe.hp == 900
 
+def test_no_curar_mas_del_maximo():
+    heroe = Personaje()
+    enemigo = Personaje()
+    enemigo.atacar(heroe, dano=100) # hp = 900
+    
+    curador = Personaje()
+    curador.curar(heroe, cantidad=200)
+    
+    assert heroe.hp == 1000
+
+
 
